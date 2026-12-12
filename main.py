@@ -15,7 +15,7 @@ receivers = {
 }
 
 #saves pairings
-matched = {}
+matches = {}
 
 #goes through people on proposer's list in order 
 options = {p: 0 for p in proposers}
@@ -30,10 +30,21 @@ while freeProposers:
     #then it removes that person from list
     p = freeProposers.pop(0)
 
-    #r = next prefers receiver
+    #r = next preferred receiver
     r = proposers[p][options[p]]
 
     #move p's pointer forward for any future proposal
     options[p] += 1
+
+    if r not in matches:
+        matches[r] = p
+    else:
+        rm = matches[r] #receivers match
+        pr = receivers[r] #receiver's preference list
+        if pr.index(p) < pr.index(rm):
+            matches[r] = p
+            freeProposers.append(rm)
+        else:
+            freeProposers.append(p)
 
    
