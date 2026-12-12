@@ -47,4 +47,22 @@ while freeProposers:
         else:
             freeProposers.append(p)
 
+#Check stability
+
+prMatch = {p:r for r, p in matches.items()} #proposer:receiver
+stable = True
+
+#checks every proposer and their preference list for blocking pairs
+for p, pList in proposers.items():
+    pcr = prMatch.get(p) #proposer's current match "p's current r"
+    for r in pList:
+        if r == pcr: #reached current match, stop checking lower ones
+            break
+        rcp = matches.get(r) #receiver's current match "r's current p"
+        rList = receivers[r] #receiver's preference list
+        #if receiver is free or prefers p over their current match, unstable
+        if rcp is None or rList.index(p) < rList.index(rcp):
+            stable = False
+print("The matches are:", matches)
+print("Stable?", stable)
    
