@@ -76,6 +76,11 @@ for p, pList in proposers.items():
         if rcp is None or rList.index(p) < rList.index(rcp):
             stable = False
 
-print("The matches are:", matches)
+#check for singles & put into a list
+confidentP = [p for p in proposers if p not in prMatch]
+secureR = [r for r in receivers if r not in matches]
+singlesPool = list(confidentP) + list(secureR)
+
+print("Matches:", matches)
 print("Stable?", stable)
-   
+print("Satisfied Singles:", singlesPool)
