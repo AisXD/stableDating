@@ -1,17 +1,27 @@
+# proposers = {
+#     "ais": ["ili", "p", "l", "o", "m", "n"],
+#     "wah": ["n", "l", "o", "p", "m", "ili"],
+#     "rin": ["m", "o", "ili", "p", "n", "l"],
+#     "axe": ["ili", "n", "p", "m", "l", "o"],
+#     "sim": ["m", "o", "n", "l", "p", "ili"]
+# }
+# receivers = {
+#     "ili": ["ais", "rin", "sim", "axe", "wah"],
+#     "l": ["axe", "wah", "sim", "ais", "rin"],
+#     "m": ["wah", "sim", "axe", "rin", "ais"],
+#     "n": ["rin", "wah", "axe", "sim", "ais"],
+#     "o": ["sim", "rin", "ais", "axe", "wah"],
+#     "p": ["ais", "axe", "sim", "rin", "wah"]
+# }
+#testing what causes it to fail
 proposers = {
-    "ais": ["ili", "p", "l", "o", "m", "n"],
-    "wah": ["n", "l", "o", "p", "m", "ili"],
-    "rin": ["m", "o", "ili", "p", "n", "l"],
-    "axe": ["ili", "n", "p", "m", "l", "o"],
-    "sim": ["m", "o", "n", "l", "p", "ili"]
+    "ais": ["ili", "n"],
+    "wah": ["n", "ili"],
+    "rin": ["n", "ili"]
 }
 receivers = {
-    "ili": ["ais", "rin", "sim", "axe", "wah"],
-    "l": ["axe", "wah", "sim", "ais", "rin"],
-    "m": ["wah", "sim", "axe", "rin", "ais"],
-    "n": ["rin", "wah", "axe", "sim", "ais"],
-    "o": ["sim", "rin", "ais", "axe", "wah"],
-    "p": ["ais", "axe", "sim", "rin", "wah"]
+    "ili": ["ais", "wah", "rin"],
+    "n": ["wah", "rin", "ais"]
 }
 
 #saves pairings
@@ -31,7 +41,8 @@ while freeProposers:
     p = freeProposers.pop(0)
 
     #r = next preferred receiver
-    r = proposers[p][options[p]]
+    r = proposers[p][options[p]] 
+    #error ^ when proposers>receivers, need to bound in some way
 
     #move p's pointer forward for any future proposal
     options[p] += 1
@@ -48,7 +59,6 @@ while freeProposers:
             freeProposers.append(p)
 
 #Check stability
-
 prMatch = {p:r for r, p in matches.items()} #proposer:receiver
 stable = True
 
@@ -63,6 +73,7 @@ for p, pList in proposers.items():
         #if receiver is free or prefers p over their current match, unstable
         if rcp is None or rList.index(p) < rList.index(rcp):
             stable = False
+
 print("The matches are:", matches)
 print("Stable?", stable)
    
