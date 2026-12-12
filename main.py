@@ -40,23 +40,25 @@ while freeProposers:
     #then it removes that person from list
     p = freeProposers.pop(0)
 
-    #r = next preferred receiver
-    r = proposers[p][options[p]] 
-    #error ^ when proposers>receivers, need to bound in some way
+    #makes sure that the index of the options 
+    #does not surpass the max index of the proposer's list
+    if options[p] < len(proposers[p]):
+        #r = next preferred receiver
+        r = proposers[p][options[p]] 
 
-    #move p's pointer forward for any future proposal
-    options[p] += 1
+        #move p's pointer forward for any future proposal
+        options[p] += 1
 
-    if r not in matches:
-        matches[r] = p
-    else:
-        rm = matches[r] #receivers match
-        pr = receivers[r] #receiver's preference list
-        if pr.index(p) < pr.index(rm):
+        if r not in matches:
             matches[r] = p
-            freeProposers.append(rm)
         else:
-            freeProposers.append(p)
+            rm = matches[r] #receivers match
+            pr = receivers[r] #receiver's preference list
+            if pr.index(p) < pr.index(rm):
+                matches[r] = p
+                freeProposers.append(rm)
+            else:
+                freeProposers.append(p)
 
 #Check stability
 prMatch = {p:r for r, p in matches.items()} #proposer:receiver
