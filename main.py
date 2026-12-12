@@ -13,3 +13,27 @@ receivers = {
     "o": ["sim", "rin", "ais", "axe", "wah"],
     "p": ["ais", "axe", "sim", "rin", "wah"]
 }
+
+#saves pairings
+matched = {}
+
+#goes through people on proposer's list in order 
+options = {p: 0 for p in proposers}
+
+#copies proposers list & keeps track of proposers who aren't matched
+freeProposers = list(proposers.keys())
+
+#while there are still free proposers, find a match for them 
+while freeProposers:
+
+    #p = first person on list of proposers
+    #then it removes that person from list
+    p = freeProposers.pop(0)
+
+    #r = next prefers receiver
+    r = proposers[p][options[p]]
+
+    #move p's pointer forward for any future proposal
+    options[p] += 1
+
+   
